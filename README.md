@@ -2,7 +2,15 @@
 
 A browser basketball game for Node 24 with SQLite accounts and a server-run WebSocket duel. Exhibition, King, Contest, local two-player, and Playoffs run in the account-gated browser app. The original standalone HTML file is separate.
 
-## Run locally
+## Chromebook and offline play
+
+Open [Hardcourt-Chromebook.html](Hardcourt-Chromebook.html) on GitHub and choose **Download raw file**. Open the downloaded HTML file in Chrome from Files → Downloads. No server, Linux environment, or installation is required for offline play.
+
+Use WASD or click the court to move. Hold Space and release in green. Touchscreen devices also have a virtual joystick. Leave Graphics on Lite for slower devices. Exhibition, King of the Court, 3-Point Contest, local two-player, and Playoffs run locally. Progress uses browser storage when available.
+
+Offline play has no account, online matchmaking, or synced saves. Live WebSocket rooms require the server below.
+
+## Run the account-based server
 
 1. Install Node 24, then run `npm ci` and `npm start` here. On the original Mac, the included launcher can also use the bundled Node executable.
 2. Create a player account with a nickname and a unique password of at least 12 characters. Open [Hardcourt](http://127.0.0.1:8787). Use this exact address. Local mode listens on loopback only.
