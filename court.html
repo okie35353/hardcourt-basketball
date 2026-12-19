@@ -1,0 +1,33 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Hardcourt • Basketball</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0a1018;color:#eff5ff;font:15px system-ui}main{max-width:1550px;margin:auto;padding:0 3vw}header,nav,.row,.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between;padding:22px 0;border-bottom:1px solid #263344;margin-bottom:22px}strong,h1,h2{font:italic 950 28px Arial;letter-spacing:-1px;margin:0}strong:before{content:'◍';color:#6dfac2;margin-right:9px}button,select,input{font:inherit;font-weight:650;background:#202d3e;color:inherit;border:1px solid #364558;padding:10px;border-radius:8px;min-width:0}button,select{cursor:pointer}button:hover,:focus-visible{outline:2px solid #68edbd}.active,.primary{background:#70f7c2;color:#071e21;border-color:transparent}nav button{background:transparent;border:0;color:#aab9cb}section{display:grid;grid-template-columns:minmax(0,1fr) 318px;gap:20px}aside,article,.bar{background:#121d2b;border:1px solid #2b394c;border-radius:15px;padding:19px}aside{align-self:start}label{display:grid;gap:6px;color:#adbed1;font-size:13px;margin:12px 0}input,select{color:white;width:100%}input[type=checkbox]{width:19px;height:19px;accent-color:#61f5bf}.row{justify-content:space-between}p,small{color:#a5b6cb;line-height:1.55}small{font-weight:bold;letter-spacing:1.4px;font-size:11px}canvas{width:100%;display:block;border-radius:12px;touch-action:none}.bar{justify-content:space-between;padding:12px 18px;margin:12px 0}.primary{width:100%;margin-top:15px;font-size:17px;padding:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:0 12px}kBD{padding:3px 7px;background:#33445b;color:white;border-radius:5px;font:bold 13px monospace}#pad button{font-size:12px;padding:7px;background:#182536}#pad{margin:12px 0;gap:6px;justify-content:center}#pad .power{color:#77fac9}dialog{background:#121c29;color:white;border:1px solid #405167;border-radius:16px;width:min(740px,94vw);padding:24px}dialog::backdrop{background:#020712c9}b{color:#74fbc9}article{padding:13px;margin-top:15px}.live section{display:block}.live aside{display:none}.live canvas{width:min(100%,106vh);margin:auto}.live header{margin:0;padding:8px 0}.live #wrap{max-width:125vh;margin:auto} @media(max-width:950px){section{display:block}aside{margin:14px 0}header{padding:9px 0}button{font-size:13px}}
+</style>
+<style>
+body{background:radial-gradient(ellipse at 25% 0,#1d2c44 0,transparent 55%),#080e18}
+header{padding:14px 0;margin-bottom:12px}
+strong{letter-spacing:-1.6px}strong:before{content:'◉';display:inline-block;transform:skew(-14deg)}
+aside,.bar,dialog{box-shadow:0 12px 36px #03091245}
+.primary{box-shadow:0 3px 0 #27b38a;background:linear-gradient(105deg,#52ebb0,#a2ffda)}
+canvas{box-shadow:0 0 0 1px #354767,0 12px 28px #02071680}
+#score{display:grid;grid-template-columns:1fr auto 1fr;gap:0;padding:0;overflow:hidden;background:#060e19;border-radius:10px}
+.club{display:flex;align-items:center;gap:12px;padding:9px 16px;border-left:5px solid var(--a);background:linear-gradient(105deg,var(--a),transparent 85%);min-width:0}
+.club:last-child{border:0;border-right:5px solid var(--a);flex-direction:row-reverse;text-align:right;background:linear-gradient(-105deg,var(--a),transparent 85%)}
+.club em{font:900 italic clamp(13px,1.45vw,23px) Arial;letter-spacing:-.6px;color:white;text-shadow:0 1px 4px #071222}
+.club small,.timer small{display:block;font:800 10px system-ui;color:#f3f5ff;letter-spacing:1.6px}
+.club i{margin-left:auto;font:900 32px Arial}
+.club:last-child i{margin-left:0;margin-right:auto}
+.timer{padding:5px 17px;text-align:center;border-inline:1px solid #32415a;font:bold 22px monospace}
+.timer small{color:#82facc}
+#status{padding:9px 15px;border-radius:9px}
+#pad button{transition:background .12s,transform .12s}
+#pad button.pressed{transform:translateY(2px);background:#226855}
+.live #wrap{max-width:109vh}
+.live .bar{margin:7px 0}
+.live #pad{margin:6px 0}
+.live #help{font-size:13px}
+@media(max-width:750px){.club{padding:5px;gap:4px}.club small{display:none}.club i{font-size:21px}.timer{padding:4px;font-size:16px}}
+input[type=color]{height:40px;padding:3px}</style>
+<style>.pick select{color:#75faca;border-color:#438774}.racks{display:flex;width:100%;justify-content:space-around;gap:3px}.racks div{font-size:clamp(10px,1.6vw,19px);text-align:center;padding:4px;border-radius:6px}.current{background:#264958}.racks .current small{color:#81ffd0}aside h1{font-size:24px}aside label{margin:8px 0}</style><main><header><strong>HARDCOURT</strong><nav><button onclick="lobby()" id="online">Online 1v1</button><button id="admin" hidden onclick="moderate()">Admin</button><button onclick="signOut()" id="logout">Sign out</button><button id=match class=active>Matchup</button><button onclick="edit(hero)">My player</button><button onclick="edit()">Rosters & stats</button><button onclick="settings()">Controls</button><button id=pause hidden>Pause</button></nav></header>
+<section><div id=wrap><div class=bar id=score></div><canvas id=c width=1600 height=982></canvas><div class=bar id=status></div><div id=pad class=row></div><p id=help></p></div><aside id=setup></aside></section></main>
+<dialog id=modal><div class=row><h2 id=title></h2><button onclick="modal.close()">Done ×</button></div><div id=bodybox></div></dialog>
+<script src="/game.js"></script>

@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Hardcourt • Sign in</title>
+<style>*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;background:radial-gradient(ellipse at top,#243e55,#080e18 70%);color:#f6fbff;font:16px system-ui}main{width:min(440px,93vw);padding:30px;background:#101c2c;border-radius:22px;border:1px solid #354662;box-shadow:0 24px 88px #02040a77}h1{font:italic 1000 36px Arial;letter-spacing:-2px;margin:0}b{color:#73ffcd}p,label,small{color:#aec2da}input,button{font:inherit;padding:13px;border-radius:9px;border:1px solid #354963;background:#1d2d41;color:white;width:100%;margin:7px 0 15px}button{cursor:pointer;font-weight:bold}button:first-of-type{background:#70fac7;color:#071820;margin-top:18px}button+button{margin:0}summary{cursor:pointer;color:#98afca;font-size:14px}output{display:block;color:#ffbd96;margin-top:14px}</style>
+<main><h1><b>◉</b> HARDCOURT</h1><p>Five game modes and live 1v1 rooms.</p>
+<form id=f><label>Username<input name=name required autocomplete=username pattern="[a-zA-Z0-9_]{3,20}" placeholder="Pick a nickname"></label><label>Password<input name=password type=password minlength=12 maxlength=128 required autocomplete=current-password placeholder="12 characters or more"></label>
+<button value=login>Sign in</button><button value=register>Create account</button>
+<output id=message></output></form><small>Choose a nickname without personal details. Other players see it in matches. Use a unique password.</small></main>
+<script>
+f.onsubmit=async e=>{
+ e.preventDefault();message.textContent='Connecting…'
+ try{
+ let r=await fetch('/'+e.submitter.value,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(f)))})
+ if(!r.ok)throw Error((await r.json()).error)
+ location.replace('/')
+ }catch(e){message.textContent=e.message}
+}
+</script>

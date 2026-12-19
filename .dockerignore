@@ -1,0 +1,8 @@
+*
+!Dockerfile
+!*.cjs
+!client.js
+!court.html
+!signin.html
+!package.json
+!package-lock.json
